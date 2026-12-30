@@ -132,12 +132,51 @@ require a browser sign-in (OAuth) are not supported yet.
 
 ## 🛠️ Development
 
+### Set up once
+
 ```bash
 git clone https://github.com/maidongthuc/lemontrade.git
 cd lemontrade
-uv tool install --editable .    # code changes apply the next time you run it
-uv run pytest                   # uses a fake OpenAI server, no account needed
+uv tool install --editable .
 ```
+
+With `--editable`, the `lemontrade` command runs the code in this folder. Edit a file, save it, restart `lemontrade`, and you
+see the change. For example, the colors are in `LEMON = Theme(...)` in `src/lemontrade/app.py`.
+
+If you had installed it from GitHub before, add `--force` to the last command.
+
+### Get the latest code
+
+```bash
+git pull
+```
+
+Then restart `lemontrade`. Some changes need one more step:
+
+| What changed | Also run |
+|---|---|
+| Only code | Nothing |
+| Libraries in `pyproject.toml`, or you see `ModuleNotFoundError` | `uv tool install --editable . --reinstall` |
+| You moved or renamed the folder | `uv tool install --editable . --force` in the new place |
+
+### Save and share your changes
+
+```bash
+uv run pytest           # uses a fake OpenAI server, no account needed
+git add .
+git commit -m "Describe your change"
+git pull --rebase       # get changes made on other computers first
+git push
+```
+
+If git reports a `CONFLICT`, the same lines were changed in two places. Edit the file to keep what you want, then run `git add .`,
+`git rebase --continue` and `git push`.
+
+To pull while you have unfinished changes, run `git stash`, `git pull`, then `git stash pop`.
+
+Your ChatGPT sign-in and MCP servers are not in git: set them up again on each computer.
+
+### Code layout
 
 | File in `src/lemontrade/` | Contents |
 |---|---|
