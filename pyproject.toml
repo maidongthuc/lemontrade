@@ -1,0 +1,27 @@
+[project]
+name = "lemontrade"
+version = "0.1.0"
+description = "Chat với model của ChatGPT / Codex ngay trong terminal"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "langchain>=1.7.1",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-openai>=1.8.11,<1.9",  # dùng phần nội bộ (_ChatOpenAICodex), bản khác có thể đổi
+    "textual>=6.0",
+]
+
+[project.scripts]
+lemontrade = "lemontrade.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
