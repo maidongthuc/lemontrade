@@ -1,7 +1,7 @@
 [project]
 name = "lemontrade"
 version = "0.1.0"
-description = "Chat với model của ChatGPT / Codex ngay trong terminal"
+description = "Chat with ChatGPT / Codex models in your terminal"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
